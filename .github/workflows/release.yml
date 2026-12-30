@@ -1,0 +1,30 @@
+name: Release
+on:
+  push:
+    tags: ['v1.1.0']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  publish:
+    if: github.ref == 'refs/tags/v1.1.0'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - run: sh ./mvnw -B -ntp clean package
+      - name: Publish JAR
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd target
+          sha256sum NexItems-1.1.0.jar > SHA256SUMS.txt
+          gh release create v1.1.0 NexItems-1.1.0.jar SHA256SUMS.txt --verify-tag --title "NexItems 1.1.0" --notes-file ../RELEASE.md

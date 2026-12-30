@@ -1,0 +1,82 @@
+# auto follows the player's client locale. Console uses English.
+language: auto
+# 46 for Java 1.21.4, 104 for RiftCore 26.4.1
+pack-format: 104
+# auto chooses 104 for 26.4.x and 46 for 1.21.4, otherwise uses pack-format.
+auto-format: true
+# manual-pack: enable only when every client already has the pack installed.
+manual-pack: false
+http:
+  enabled: true
+  bind: '127.0.0.1'
+  port: 8163
+  public-url: 'http://127.0.0.1:8163/nexitems.zip'
+  send-on-join: true
+ore:
+  enabled: false
+  chance-percent: 12
+  min-y: -32
+  max-y: 48
+items:
+  tide:
+    base: PRISMARINE_CRYSTALS
+    name-en: '&bTide Pearl'
+    name-ru: '&bЖемчужина прилива'
+    effect: water_breathing
+    seconds: 45
+    cooldown: 120
+    recipe: [PRISMARINE_SHARD, HEART_OF_THE_SEA, PRISMARINE_SHARD]
+  ember:
+    base: MAGMA_CREAM
+    name-en: '&6Ember Heart'
+    name-ru: '&6Сердце пламени'
+    effect: fire_resistance
+    seconds: 30
+    cooldown: 120
+    recipe: [MAGMA_CREAM, BLAZE_ROD, GOLD_INGOT]
+  gale:
+    base: FEATHER
+    name-en: '&aGale Wing'
+    name-ru: '&aКрыло ветра'
+    effect: speed
+    seconds: 15
+    cooldown: 60
+    recipe: [FEATHER, EMERALD, SUGAR]
+  dusk:
+    base: AMETHYST_SHARD
+    name-en: '&dDusk Crystal'
+    name-ru: '&dСумеречный кристалл'
+    effect: night_vision
+    seconds: 60
+    cooldown: 120
+    recipe: [AMETHYST_SHARD, GOLDEN_CARROT, GLOWSTONE_DUST]
+  reef:
+    kind: block
+    base: POLISHED_DEEPSLATE
+    name-en: '&bReef tiles'
+    name-ru: '&bПлитка рифа'
+    recipe: [PRISMARINE, DEEPSLATE]
+  azure_ore:
+    kind: ore
+    base: DEEPSLATE_LAPIS_ORE
+    name-en: '&bAzure ore'
+    name-ru: '&bЛазурная руда'
+    recipe: []
+  stool:
+    kind: furniture
+    base: OAK_SLAB
+    name-en: '&bOak stool'
+    name-ru: '&bДубовый табурет'
+    recipe: [OAK_PLANKS, STICK, STICK]
+  dawnblade:
+    kind: weapon
+    base: DIAMOND_SWORD
+    name-en: '&bDawnblade'
+    name-ru: '&bКлинок рассвета'
+    recipe: [DIAMOND_SWORD, SUNFLOWER]
+  aegis:
+    kind: armor
+    base: DIAMOND_CHESTPLATE
+    name-en: '&bViolet Aegis'
+    name-ru: '&bАметистовая эгида'
+    recipe: [DIAMOND_CHESTPLATE, AMETHYST_SHARD]

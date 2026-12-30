@@ -1,0 +1,16 @@
+name: NexItems
+version: 1.1.0
+main: dev.nexitems.NexItems
+authors: [twiks228]
+api-version: '1.21.4'
+commands:
+  nexitems:
+    aliases: [ni]
+    description: Open the NexItems catalog
+permissions:
+  nexitems.catalog: {default: true}
+  nexitems.use: {default: true}
+  nexitems.give: {default: op}
+  nexitems.admin: {default: op}
+  nexitems.edit: {default: op}
+  nexitems.emoji: {default: true}
